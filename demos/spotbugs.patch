@@ -1,0 +1,15 @@
+diff --git a/src/main/java/dev/balakmran/example/catalog/BookRepository.java b/src/main/java/dev/balakmran/example/catalog/BookRepository.java
+--- a/src/main/java/dev/balakmran/example/catalog/BookRepository.java
++++ b/src/main/java/dev/balakmran/example/catalog/BookRepository.java
+@@ -20,6 +20,11 @@ public class BookRepository {
+     return Optional.ofNullable(books.get(isbn));
+   }
+ 
++  /** Deletes an exported catalog. */
++  public void deleteExport(java.io.File export) {
++    export.delete();
++  }
++
+   public List<Book> findAll() {
+     return List.copyOf(books.values());
+   }

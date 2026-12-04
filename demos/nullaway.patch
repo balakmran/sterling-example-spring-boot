@@ -1,0 +1,12 @@
+diff --git a/src/main/java/dev/balakmran/example/catalog/BookService.java b/src/main/java/dev/balakmran/example/catalog/BookService.java
+--- a/src/main/java/dev/balakmran/example/catalog/BookService.java
++++ b/src/main/java/dev/balakmran/example/catalog/BookService.java
+@@ -24,8 +24,6 @@ public class BookService {
+   /** Finds a book by ISBN, or throws when there is none. */
+   public Book get(String isbn) {
+     Book book = repository.findByIsbn(isbn).orElse(null);
+-    // Spring's Assert.notNull carries a @Contract, so NullAway sees book as non-null below.
+-    Assert.notNull(book, () -> "no book with isbn " + isbn);
+     return book;
+   }
+ 

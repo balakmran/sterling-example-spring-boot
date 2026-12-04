@@ -1,0 +1,16 @@
+# Run `prek install --hook-type pre-commit --hook-type pre-push` once per clone (or pre-commit).
+repos:
+  - repo: local
+    hooks:
+      - id: stl-fmt-check
+        name: Check formatting
+        entry: ./gradlew stlFmtCheck -q
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+      - id: stl-check
+        name: Run the Sterling gate
+        entry: ./gradlew stlCheck -q
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

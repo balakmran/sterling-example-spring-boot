@@ -1,0 +1,10 @@
+diff --git a/src/main/java/dev/balakmran/example/loans/Loan.java b/src/main/java/dev/balakmran/example/loans/Loan.java
+new file mode 100644
+index 0000000..080afc7
+--- /dev/null
++++ b/src/main/java/dev/balakmran/example/loans/Loan.java
+@@ -0,0 +1,4 @@
++package dev.balakmran.example.loans;
++
++/** A loan, in a new package without a package-info.java. */
++public record Loan(String isbn, String borrower) {}

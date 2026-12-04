@@ -3,7 +3,7 @@ plugins {
     id("org.springframework.boot") version "4.1.2"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.openapi.generator") version "7.27.0"
-    id("dev.balakmran.sterling") version "0.3.0"
+    id("dev.balakmran.sterling") version "0.5.0"
 }
 
 group = "dev.balakmran"
@@ -45,6 +45,13 @@ testing {
             }
         }
     }
+}
+
+// What this service adds to its profile's defaults; `./gradlew stlInfo` shows the result.
+sterling {
+    // Every main package is @NullMarked, so a new one that isn't fails the build.
+    nullAway { requireExplicitNullMarking = true }
+    coverage { instruction = 90 }
 }
 
 // Generates the API interface and its models from the spec into build/generated.
