@@ -1,7 +1,7 @@
-// Checks formatting only in files that differ from main, as a team adopting Sterling without a
-// reformat commit would; set here so the build script stays plugin, profile and excludes.
+// Holds a pull request to its own changes, as a team adopting Sterling without a reformat commit
+// would: formatting of the files, and coverage of the lines, that differ from main.
 allprojects {
     pluginManager.withPlugin('dev.balakmran.sterling') {
-        sterling.format.ratchetFrom = 'origin/main'
+        sterling.format.ratchetFrom = 'origin/main' // coverage.newCodeFrom follows it
     }
 }

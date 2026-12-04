@@ -1,6 +1,7 @@
 package dev.balakmran.example.catalog;
 
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
@@ -14,7 +15,7 @@ public class BookService {
   }
 
   /** Adds a book; its ISBN and title must be present. */
-  public Book add(String isbn, String title, @org.jspecify.annotations.Nullable String subtitle) {
+  public Book add(String isbn, String title, @Nullable String subtitle) {
     Assert.hasText(isbn, "isbn must not be blank");
     Assert.hasText(title, "title must not be blank");
     return repository.save(Book.builder().isbn(isbn).title(title).subtitle(subtitle).build());

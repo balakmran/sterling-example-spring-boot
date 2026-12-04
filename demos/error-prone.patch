@@ -1,0 +1,14 @@
+diff --git a/src/main/java/dev/balakmran/example/catalog/BookService.java b/src/main/java/dev/balakmran/example/catalog/BookService.java
+--- a/src/main/java/dev/balakmran/example/catalog/BookService.java
++++ b/src/main/java/dev/balakmran/example/catalog/BookService.java
+@@ -16,7 +16,9 @@ public class BookService {
+ 
+   /** Adds a book; its ISBN and title must be present. */
+   public Book add(String isbn, String title, @Nullable String subtitle) {
+-    Assert.hasText(isbn, "isbn must not be blank");
++    if (isbn.isBlank()) {
++      new IllegalArgumentException("isbn must not be blank");
++    }
+     Assert.hasText(title, "title must not be blank");
+     return repository.save(Book.builder().isbn(isbn).title(title).subtitle(subtitle).build());
+   }
