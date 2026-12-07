@@ -2,6 +2,7 @@
 // would: formatting of the files, and coverage of the lines, that differ from main.
 allprojects {
     pluginManager.withPlugin('dev.balakmran.sterling') {
-        sterling.format.ratchetFrom = 'origin/main' // coverage.newCodeFrom follows it
+        sterling.format.ratchetFrom = 'origin/main'
+        sterling.coverage.newCodeFrom = 'origin/main'
     }
 }

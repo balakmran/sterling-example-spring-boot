@@ -21,7 +21,8 @@ It has no database, so it needs only a JDK 25.
 ```
 
 ```
-Sterling 0.5.0
+Sterling 0.7.0
+Project:              sterling-example-spring-boot
 Profile:              STANDARD
 Gate wired to check:  yes
 Daemon JVM:           25
@@ -51,6 +52,9 @@ demos/run.sh nullaway    # just one
 | `null-marking` | A new package that isn't `@NullMarked` | `stlLint` |
 | `spotbugs` | A failed file delete that nobody notices | `stlSec` |
 | `coverage` | A new method without a test | `stlCov` |
+
+Every run also writes what the gate found to `build/sterling/findings.json`, one
+entry per finding with its tool, rule, file and line, for scripts and coding agents.
 
 CI runs them too, so they keep working.
 
