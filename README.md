@@ -1,7 +1,7 @@
 # Sterling example: Spring Boot 4
 
 A small Spring Boot 4 service built with [Sterling](https://github.com/balakmran/sterling),
-the quality gate for Java 21+ Gradle builds. It shows what Sterling takes to set
+the code-quality gate for Java 21+ Gradle builds. It shows what Sterling takes to set
 up on a service that looks like yours, and what it catches.
 
 - Java 25, Spring Boot 4.1, Gradle 9
