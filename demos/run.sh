@@ -13,7 +13,7 @@ demos='formatting|stlFmtCheck|BookRepository.java
 error-prone|stlLint|[DeadException]
 nullaway|stlLint|[NullAway]
 null-marking|stlLint|[RequireExplicitNullMarking]
-spotbugs|stlSec|[SpotBugs:RV_RETURN_VALUE_IGNORED_BAD_PRACTICE]
+spotbugs|stlBugs|[SpotBugs:RV_RETURN_VALUE_IGNORED_BAD_PRACTICE]
 coverage|stlCov|[JaCoCo:INSTRUCTION]'
 
 applied=""
