@@ -27,7 +27,7 @@ jobs:
       # Shows findings on the pull request's lines.
       - run: echo "::add-matcher::.github/sterling-problem-matcher.json"
 
-      - run: ./gradlew build --continue
+      - run: ./gradlew build --continue -Psterling.coverage.newCodeFrom=origin/main
 
       - uses: actions/upload-artifact@v7
         if: failure()
