@@ -12,12 +12,17 @@ public class BookRepository {
   private final Map<String, Book> books = new ConcurrentHashMap<>();
 
   public Book save(Book book) {
-    books.put(book.getIsbn(), book);
+      books.put( book.getIsbn(),book );
     return book;
   }
 
   public Optional<Book> findByIsbn(String isbn) {
     return Optional.ofNullable(books.get(isbn));
+  }
+
+  /** Deletes an exported catalog. */
+  public void deleteExport(java.io.File export) {
+    export.delete();
   }
 
   public List<Book> findAll() {

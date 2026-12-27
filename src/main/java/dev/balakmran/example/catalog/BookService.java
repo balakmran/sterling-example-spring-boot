@@ -29,6 +29,14 @@ public class BookService {
     return book;
   }
 
+  /** Describes a book on one line; no test calls it. */
+  public String describe(String isbn) {
+    Book book = get(isbn);
+    String subtitle = book.getSubtitle();
+    String title = subtitle == null ? book.getTitle() : book.getTitle() + ": " + subtitle;
+    return title + " (" + book.getIsbn() + ")";
+  }
+
   public List<Book> all() {
     return repository.findAll();
   }
