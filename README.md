@@ -21,14 +21,14 @@ It has no database, so it needs only a JDK 25.
 ```
 
 ```
-Sterling 0.9.0
+Sterling 0.13.0
 Project:              sterling-example-spring-boot
 Profile:              STANDARD
 Gate wired to check:  yes
 Daemon JVM:           25
 Java toolchain:       25
 Formatting:           on   (google-java-format 2.0.0 via Spotless 8.12.0)
-Error Prone:          on   (2.53.0; warnings are not errors)
+Error Prone:          on   (2.54.0; warnings are not errors)
 NullAway:             on   (0.14.4; JSpecify 1.0.1; @NullMarked code only; explicit null marking required; 3 of 3 main packages @NullMarked)
 SpotBugs:             on   (4.10.5; effort default; medium confidence and up)
 Coverage:             on   (JaCoCo 0.8.16; instruction >= 90%, branch >= 70%; integrationTest, test; Spring Boot main class excluded)
