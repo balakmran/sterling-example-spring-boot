@@ -21,7 +21,7 @@ It has no database, so it needs only a JDK 25.
 ```
 
 ```
-Sterling 0.13.0
+Sterling 0.14.0
 Project:              sterling-example-spring-boot
 Profile:              STANDARD
 Gate wired to check:  yes
