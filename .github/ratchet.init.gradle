@@ -1,8 +1,10 @@
 // Holds a pull request to its own changes, as a team adopting Sterling without a reformat commit
-// would: formatting of the files, and coverage of the lines, that differ from main.
+// would: formatting of the files, and findings and coverage of the code, that differ from main.
 allprojects {
     pluginManager.withPlugin('dev.balakmran.sterling') {
         sterling.format.ratchetFrom = 'origin/main'
+        sterling.errorProne.newCodeFrom = 'origin/main' // NullAway too
+        sterling.spotbugs.newCodeFrom = 'origin/main'
         sterling.coverage.newCodeFrom = 'origin/main'
     }
 }

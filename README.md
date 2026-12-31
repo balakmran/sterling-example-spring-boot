@@ -67,13 +67,14 @@ CI runs them too, so they keep working.
 | Null checking, one package at a time | `@NullMarked` in each `package-info.java` |
 | Formatting before each commit, the whole gate before each push | [`.pre-commit-config.yaml`](.pre-commit-config.yaml) |
 | The gate under `STANDARD` and `STRICT`, with findings shown on the pull request | [`ci.yml`](.github/workflows/ci.yml), [problem matcher](.github/sterling-problem-matcher.json) |
-| Pull requests held to their own changes: formatting of changed files, coverage of changed lines | [`ratchet.init.gradle`](.github/ratchet.init.gradle) |
+| Pull requests held to their own changes: formatting of changed files, and Error Prone, NullAway, SpotBugs and coverage on changed code | [`ratchet.init.gradle`](.github/ratchet.init.gradle) |
 
 Everything else is Sterling's default. It leaves the generated classes and the
 application class out of coverage, counts the integration suite, and formats
 nothing under `build/generated`, with no configuration here.
 
-The changed-files check is for teams adopting Sterling without a reformat commit.
+The changed-code check is for teams adopting Sterling on code that already has findings,
+without a reformat commit or a baseline: old findings are reported but don't fail it.
 This service doesn't need it, so it's set from an init script in CI and not in the
 build script.
 
